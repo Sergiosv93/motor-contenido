@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+output/
+voices/*.wav
+!voices/README.md
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/

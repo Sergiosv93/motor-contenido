@@ -1,0 +1,16 @@
+{
+  "model_id": "ACE-Step/acestep-v15-xl-turbo-diffusers",
+  "prompt_generation_mode": "template",
+  "prompt_template_path": "prompts/musica_prompt_template.txt",
+  "llm_system_prompt_path": "prompts/musica_llm_system_prompt.txt",
+  "use_cpu_offload": false,
+  "loop_clip_duration_seconds": 30,
+  "chunk_duration_seconds": 240.0,
+  "crossfade_seconds": 2.0,
+  "gap_between_segments_seconds": 0.0,
+  "num_inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "seed": null,
+  "output_format": "wav"
+}

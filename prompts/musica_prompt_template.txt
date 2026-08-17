@@ -1,0 +1,5 @@
+A cinematic instrumental music track for a video about "{tema_del_video}", within the "{nicho}" niche.
+The narrative tone is: {tono}.
+The target audience is: {audiencia}.
+The music must be purely instrumental background music (no vocals, no lyrics), mixed low enough to sit under narration, and it must sonically reinforce the tone described above throughout the entire track, from the opening hook to the closing call to action.
+Avoid abrupt tempo or key changes; keep it cohesive and continuous so it can loop or crossfade seamlessly across the whole video duration.

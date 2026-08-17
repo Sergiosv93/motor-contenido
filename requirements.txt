@@ -1,0 +1,68 @@
+# Motor de Contenido para Redes Sociales -- dependencias unificadas de los
+# 6 módulos (antes 6 agentes independientes, cada uno con su propio
+# requirements.txt y su propia copia de estas mismas librerías).
+#
+# torch / torchvision / torchaudio se instalan aparte en el Dockerfile con la
+# build de CUDA correcta (cu128) -- NO van aquí, igual que en los agentes
+# originales, para no descargar la variante CPU por accidente vía pip.
+#
+# ⚠️⚠️⚠️ IMPORTANTE -- LEE ESTO ANTES DE CORRER 'pip install -r requirements.txt' ⚠️⚠️⚠️
+# Este archivo por sí solo NO ES SUFICIENTE para dejar el entorno funcional.
+# 'huggingface_hub' NO se fija aquí a propósito (transformers y diffusers
+# necesitan rangos de versión incompatibles entre sí -- ver más abajo). Si
+# corres SOLO 'pip install -r requirements.txt' (ej. para agregar una
+# dependencia nueva, como pasó al migrar el guión a Gemini/LangChain), pip
+# puede reinstalar una versión de huggingface_hub demasiado VIEJA para
+# diffusers -- síntoma real confirmado: el módulo de imágenes revienta con
+# "ImportError: cannot import name 'get_cached_repo_tree' from
+# 'huggingface_hub'". SIEMPRE corre esto DESPUÉS de instalar (o reinstalar)
+# este archivo, cada vez, sin excepción:
+#
+#   python scripts/fix_huggingface_hub_version.py
+#
+# (ver README, sección "diffusers desde git", para la explicación completa).
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+pydantic>=2.9.2
+
+# --- Guión (Gemini vía API, ver "Backend de guión: Gemini vía LangChain" en el README) ---
+# Ya NO es un modelo local (ni transformers+bitsandbytes, ni llama.cpp) --
+# es una llamada a la API de Gemini de Google, usando LangChain como capa de
+# conexión. No hay VRAM ni proceso local involucrado para este módulo.
+langchain-core>=0.3.0
+langchain-google-genai>=2.1.0
+python-dotenv>=1.0.1
+# transformers/accelerate/sentencepiece se mantienen aquí solo porque el
+# módulo de audio (qwen-tts) los usa internamente -- no los usa guión.
+transformers>=4.46.0
+accelerate>=1.0.1
+sentencepiece>=0.2.0
+httpx>=0.27.0
+
+# --- Imágenes y Música (diffusers) ---
+# Se instala desde git en el Dockerfile (AceStepPipeline para música aún no
+# está en un release estable en PyPI) -- ese mismo diffusers de git sirve
+# también para SDXL-Turbo (imágenes), así que no se declara dos veces.
+pillow>=10.4.0
+
+# huggingface_hub: NO se fija aquí a un rango fijo. `diffusers` (instalado
+# desde git, ver más abajo) necesita huggingface_hub>=1.23,<2.0; `transformers`
+# trae un chequeo interno que exige <1.0, pero es solo una validación de
+# versión desactualizada (issue abierto en huggingface/transformers #42670),
+# no una incompatibilidad real para lo que usa este motor. Se resuelve
+# ejecutando scripts/patch_transformers_hub_pin.py DESPUÉS de instalar este
+# requirements.txt y ANTES de instalar huggingface_hub>=1.23,<2.0 -- ver
+# README, sección "diffusers desde git", y el Dockerfile para la secuencia
+# exacta.
+
+# --- Audio (TTS) y Música ---
+soundfile>=0.12.1
+numpy>=1.26.4
+librosa>=0.10.2
+qwen-tts>=0.1.1
+# NOTA: qwen-tts también necesita el ejecutable "sox" instalado en el sistema
+# (no es un paquete pip) -- ya incluido en el Dockerfile.
+
+# Edición de video: no tiene dependencias Python de IA, usa el binario
+# "ffmpeg" vía subprocess (instalado como paquete de sistema en el Dockerfile).

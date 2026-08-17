@@ -1,0 +1,20 @@
+{
+  "model_id": "stabilityai/sdxl-turbo",
+  "pipeline_class": "StableDiffusionXLPipeline",
+  "variant": "fp16",
+  "style_prompt": "analog photography, 35mm film, cinematic lighting, hyperrealistic, highly detailed, grainy, vignette",
+  "num_inference_steps": 4,
+  "guidance_scale": 0.0,
+  "negative_prompt": null,
+  "image_format": "png",
+  "image_quality": 100,
+  "seed": null,
+  "default_aspect_ratio": "9:16_hd",
+  "aspect_ratios": {
+    "16:9": { "width": 768, "height": 432 },
+    "16:9_hd": { "width": 1024, "height": 576 },
+    "9:16": { "width": 432, "height": 768 },
+    "9:16_hd": { "width": 576, "height": 1024 },
+    "1:1": { "width": 512, "height": 512 }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "gemini_model": "gemini-3.6-flash",
+  "max_output_tokens": 8192,
+  "request_timeout_seconds": 300,
+  "system_prompt_path": "prompts/guion_system_prompt.txt",
+  "user_prompt_template_path": "prompts/guion_user_prompt_template.txt",
+  "words_per_minute_es": 150,
+  "scene_duration_seconds_min": 20,
+  "scene_duration_seconds_max": 90,
+  "style_prompt_fallback": "analog photography, 35mm film, cinematic lighting, hyperrealistic, highly detailed, grainy, vignette"
+}

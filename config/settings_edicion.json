@@ -1,0 +1,18 @@
+{
+  "zoom_intensity": 1.04,
+  "transition_duration_seconds": 0.7,
+  "transition_style": "fade",
+  "fps": 30,
+  "video_codec": "libx264",
+  "video_crf": 20,
+  "video_preset": "medium",
+  "audio_codec": "aac",
+  "audio_bitrate": "192k",
+  "music_volume": 0.1,
+  "narration_volume": 3.0,
+  "subtitles_enabled": true,
+  "subtitle_font_size": 15,
+  "subtitle_font_color": "&HFFFFFF",
+  "subtitle_outline_color": "&H000000",
+  "gap_between_segments_seconds": 0.0
+}

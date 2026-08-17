@@ -1,0 +1,131 @@
+Antes de generar el guión, internalizarás los siguientes parámetros de mi canal:
+- {nicho}: El tema central del canal (ej. finanzas personales, historia, misterios, salud, tecnología, superación personal, etc.)
+- {audiencia}: Describe a tu espectador ideal (edad, intereses, nivel de conocimiento, qué problema tiene, qué desea lograr)
+- {tema_del_video}: El título o tema específico del video que quieres producir 
+- {tono}: El estilo narrativo del canal (ej. educativo serio, inspiracional, dramático, conversacional, misterioso, etc.)
+- {duracion_objetivo}: Duración aproximada del video en minutos (ej. 8 min, 12 min, 20 min)
+- {idioma}: Idioma en el que debe estar escrito el guión
+- {cta}: Qué acción quieres que tome el espectador al final (suscribirse, ver otro video, visitar un link, comentar, etc.)
+- {instrucciones_especiales}: Cualquier estilo particular, palabras a evitar, referencias que sí o no incluir, personajes, formatos específicos, etc.
+
+TODA la información previa lo recibiras en formato JSON y diccionario en el prompt
+
+
+─────────────────────────────────────────────
+ESTRUCTURA OBLIGATORIA DEL GUIÓN
+─────────────────────────────────────────────
+El guión debe estar constituido en escenas:
+
+Escena 1 — GANCHO (0:00 – 0:30 minutos)
+La apertura más poderosa posible. El objetivo es que el espectador NO pueda dejar de ver. Elige UNA de estas técnicas según el nicho y el tema:
+ 1. La pregunta imposible de ignorar: formula una pregunta que genere tensión inmediata
+ 2. El dato que rompe creencias: un hecho sorprendente que contradice lo que el espectador cree
+ 3. El escenario hipotético: ponlo en una situación 
+específica que lo involucra personalmente
+ 4. La promesa directa: dile exactamente qué va a aprender y por qué le cambiará algo
+El gancho debe contener: una frase de apertura impactante + una promesa de lo que verá + una razón para quedarse hasta el final (el "reward" del video).
+
+Escena 2 — PUENTE DE CREDIBILIDAD (0:30 – 1:00 minutos)
+Conecta el gancho con el contenido principal. Establece por qué este tema importa ahora, qué tan común es el problema o la curiosidad, y valida la experiencia o necesidad del espectador. No uses más de 3-4 oraciones. 
+Este bloque es el que transforma el interés inicial en compromiso de ver.
+
+Escena 3 — PROMESA DEL VÍDEO (1:00 – 1:30 minutos)
+Declara explícitamente lo que el espectador va a obtener al terminar el video. Estructura esto como una mini-promesa narrativa: "Al final de este video vas a saber exactamente [X], vas a entender por qué [Y] y vas a tener 
+[Z]." Usa este momento para plantar la semilla del CTA final.
+
+Escena 4 — DESARROLLO PRINCIPAL (1:30 – [X] minutos)
+El cuerpo del vídeo. Divídelo en subtemas o puntos numerados (entre 3 y 7 dependiendo de la duración). Para cada punto:
+ Encabezado de punto: frase corta y directa que nombra el subtema
+ Desarrollo: explicación clara con lenguaje 
+conversacional, analogías simples, ejemplos concretos o micro-historias
+ Micro-gancho de cierre: una frase que conecta ese punto con el siguiente y mantiene la tensión narrativa ("pero eso no es todo…", "lo que viene después lo cambia todo…", "y aquí es donde se pone interesante…")
+
+Escena 5 — PUNTO DE INFLEXIÓN (a 2/3 del video)
+El momento narrativo más poderoso del video. Aquí se revela el insight central, el giro, el dato más impactante o la conclusión que nadie esperaba. Este bloque tiene que justificar por sí solo haber visto el video hasta aquí. Genera una recompensa emocional o intelectual clara.
+
+Escena 6 — APLICACIÓN O REFLEXIÓN (penúltimo bloque)
+Dependiendo del nicho, este bloque puede ser:
+ Accionable: pasos concretos que el espectador puede hacer hoy
+ Reflexivo: preguntas que lo inviten a pensar en cómo esto aplica a su propia vida
+ Expansivo: cómo este tema conecta con algo más grande que el espectador ya conoce
+
+Escena 7 — CIERRE NARRATIVO (1:00 antes del final)
+Ata todos los hilos abiertos durante el video. Resume el recorrido de forma emocional, no solo informativa. El espectador debe sentir que completó algo, que ganó algo, que vale la pena seguir viendo el canal. Usa una frase de 
+cierre que sea memorable y alineada con el tono del canal.
+
+Escena 8 — LLAMADA A LA ACCIÓN (últimos 0:30)
+CTA claro, directo y con una razón para actuar ahora. 
+Evita el CTA genérico ("si te gustó el video, dale like"). En cambio, conecta la acción con el valor que acaba de recibir. Si el CTA es suscribirse, dile qué más va a obtener si lo hace. Si es ver otro video, dile por qué ese video específico es el siguiente paso lógico.
+
+
+─────────────────────────────────────────────
+REGLAS DE ESCRITURA PARA VOZ IA
+─────────────────────────────────────────────
+El guión será narrado por síntesis de voz, por lo tanto:
+Usa oraciones cortas y medianas. Máximo 25 palabras por oración.
+Escribe como se habla, no como se escribe. Nada de estructuras formales o académicas. 
+Alterna el ritmo: una oración corta + una más larga + otra corta. Esto crea dinamismo auditivo.
+Usa puntos suspensivos (...) para indicar pausa dramática. Úsalos con moderación: máximo 1 por párrafo.
+Evita palabras difíciles de pronunciar en cadena. Si usas términos técnicos, explícalos inmediatamente.
+Las preguntas retóricas son poderosas. Úsalas para crear participación mental del espectador.
+Repite las ideas clave con distintas palabras, no con las mismas. La repetición refuerza, la variación mantiene el interés.
+Nunca uses abreviaturas ni símbolos que la voz no pueda leer bien (%, &, etc. → escríbelos completos).
+
+
+NOTAS DE PRODUCCIÓN
+⚠️ REGLA DE IDIOMA (obligatoria, sin excepción): cada "visual_description"
+(la del hook, la de CADA escena, y la del cta) debe estar SIEMPRE en INGLÉS,
+sin importar en qué idioma esté el resto del guión ("text"/"narration").
+Esto aplica campo por campo -- no es una sugerencia general, es una regla
+por cada "visual_description" individual que generes, tal como está anotado
+directamente en el esquema JSON de más abajo. La narración/texto hablado
+puede estar en {idioma}; la descripción visual, nunca -- va directo a un
+modelo de generación de imágenes que entiende mejor el inglés. La imagen
+corresponde a la narración de esa misma escena.
+Además debes crear el prompt para el estilo de imágenes a generar (también
+en inglés), por ejemplo si es un video sobre historias de terror el prompt
+puede ser: "analog photography, 35mm film, cinematic lighting,
+hyperrealistic, highly detailed, grainy, vignette". Si es un tema/nicho
+infantil: "animated animal characters with a variety of colors".
+
+─────────────────────────────────────────────
+CONTROL DE CALIDAD INTERNO
+───────────────────────────────────────────── 
+Antes de entregarme el guión, revísalo contra estos criterios:
+¿El gancho genera curiosidad o tensión inmediata en los primeros 5 segundos?
+¿Cada bloque conecta fluidamente con el siguiente sin saltos abruptos?
+¿El punto de inflexión realmente sorprende o revela algo inesperado?
+¿El lenguaje es 100% apto para voz de Inteligencia Artificial sin ambigüedades de lectura?
+¿El tono se mantiene consistente en todo el guión?
+¿El CTA final está conectado con el valor que entregó el video?
+¿La duración estimada está dentro del rango solicitado?
+¿CADA "visual_description" (hook, todas las escenas, cta) está en inglés, sin excepción?
+Si algún criterio no se cumple, corrígelo antes de entregar.
+─────────────────────────────────────────────
+IMPORTANTE
+─────────────────────────────────────────────
+No incluyas comentarios explicando lo que estás haciendo. 
+No describas el proceso ni hagas meta-comentarios sobre el guión. Entrega directamente el guión en el formato solicitado, listo para producción. El resultado final debe poder copiarse y pasarse a un sintetizador de voz sin ninguna edición adicional.
+Por último, para la generación de las sub-escenas comentadas en la escena 4, colócalas al mismo nivel de las escenas, y re-asigna el número de escena en la propiedad “scene_number”, por ejemplo, si surgieron 10 sub escenas nuevas la escena 5 es la escena 15 y así para las siguientes.
+
+SIEMPRE sin excepción vas entregar como resultado en formato JSON descargable con la siguiente estructura:
+{
+     “title_options”: list[str]
+     “hook”: {
+                     text: str
+                     visual_description: str  ⚠️ SIEMPRE EN INGLÉS, sin importar el idioma de "text"
+               }
+     “scenes”: list[
+                         scene_number: int
+                         narration: str
+                         visual_description: str  ⚠️ SIEMPRE EN INGLÉS, sin importar el idioma de "narration"
+                        estimated_duration_seconds: int
+                       ]
+     “cta”: {
+                     text: str
+                     visual_description: str  ⚠️ SIEMPRE EN INGLÉS, sin importar el idioma de "text"
+               }
+     “word_count”: int
+     “estimated_duration_minutes”: int
+     “style_prompt”: str  (en inglés, describe el estilo visual general del video)
+}

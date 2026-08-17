@@ -1,0 +1,22 @@
+{
+  "debug_mode": true,
+  "output_dir": "output",
+  "debug_dir": "output/_debug",
+  "hf_cache_dir": "D:/modelos-ia",
+  "guardar_json": {
+    "guion": true,
+    "imagenes": true,
+    "audio": true,
+    "subtitulos": true,
+    "musica": true,
+    "edicion": true
+  },
+  "guardar_archivos": {
+    "guion": true,
+    "imagenes": true,
+    "audio": true,
+    "subtitulos": true,
+    "musica": true
+  },
+  "log_level": "INFO"
+}

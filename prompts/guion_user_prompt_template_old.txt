@@ -1,0 +1,54 @@
+Nicho del canal: {nicho}
+Audiencia objetivo: {audiencia}
+Tema/título del video: {tema_del_video}
+Tono narrativo: {tono}
+Duración objetivo: {duracion_minutos} minutos
+Idioma de la narración: {idioma}
+Llamado a la acción (CTA) deseado: {cta}
+Instrucciones especiales: {instrucciones_especiales}
+
+⚠️ IDIOMA DE "visual_description" (obligatorio, no negociable): el campo
+"visual_description" de hook/escenas/cta SIEMPRE debe estar en INGLÉS, sin
+importar el idioma de la narración -- va directo a un modelo de generación
+de imágenes que entiende mejor el inglés. Ejemplo: si "narration" dice "Bajo
+la luz de la luna, la casa parecía respirar", el "visual_description"
+correspondiente debe ser algo como "An old abandoned house under moonlight,
+its silhouette seeming to breathe, eerie fog, cinematic" -- en inglés,
+aunque toda la narración esté en español.
+
+⚠️ REQUISITO DE LONGITUD (obligatorio, no negociable):
+La narración total (hook + todas las escenas + cta) debe sumar APROXIMADAMENTE
+{target_words} PALABRAS -- ni un resumen ni un esbozo corto. Esto equivale a
+mínimo {min_scenes} escenas de {scene_min}-{scene_max} segundos cada una, con
+desarrollo real en cada una (ejemplos, contexto, micro-historias), no una sola
+oración por escena. Si al terminar de escribir sientes que el guión "ya está
+completo" pero no has llegado a las {target_words} palabras, sigue
+desarrollando el contenido -- NO cierres el JSON antes de tiempo.
+
+⚠️ CADA "escena" DEL JSON ES UN SEGMENTO CORTO, NO UN BLOQUE NARRATIVO COMPLETO:
+si tu estructura narrativa está organizada en bloques o secciones más grandes
+(gancho, desarrollo, cierre, etc.), cada uno de esos bloques debe repartirse en
+VARIAS escenas -- no un bloque = una escena. Cada escena individual debe tener
+ENTRE {min_words_per_scene} Y {max_words_per_scene} PALABRAS de narración --
+esto es un párrafo completo (varias oraciones con desarrollo real: contexto,
+ejemplos, una micro-historia), NO una sola frase corta de una línea. Antes se
+generaban escenas de 12-20 palabras pese a pedir más -- eso es INACEPTABLE,
+cada escena debe acercarse a las {min_words_per_scene} palabras como mínimo,
+sin excepción.
+
+Ejemplo de la EXTENSIÓN que debe tener cada escena (esto es solo un ejemplo de
+longitud/estilo, no de contenido -- no copies este texto):
+"En 1978, la familia Herrera se mudó a esa casa sin saber lo que encontrarían.
+Todo empezó con ruidos leves en las noches, pasos que nadie podía explicar.
+La madre, Rosa, pensó al principio que eran ratones en el ático, pero pronto
+los sonidos se volvieron más claros: voces susurrando en un idioma que nadie
+reconocía. Su esposo revisó cada rincón de la casa sin encontrar nada fuera
+de lugar. Fue la hija menor, de apenas siete años, quien empezó a hablar de
+un amigo invisible que la visitaba cada noche -- un amigo que, según ella,
+vivía dentro de las paredes." (esto son aproximadamente 95 palabras -- tu
+objetivo real es {min_words_per_scene}-{max_words_per_scene} palabras por
+escena, aún más largo que este ejemplo).
+
+Divide el guión en escenas de {scene_min}-{scene_max} segundos cada una (para facilitar la generación de una imagen por escena).
+El guión debe estar completo en el idioma solicitado, listo para pasar a un motor TTS.
+El "cta.text" debe expresar naturalmente la acción solicitada en "Llamado a la acción (CTA) deseado", en el idioma solicitado.

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.vscode
+
+# Salidas del motor (videos, JSON de debug, archivos intermedios)
+output/
+
+# Muestras de voz de referencia -- pesan y son datos locales del usuario
+voices/*.wav
+voices/*.txt
+!voices/README.md
+
+# Variables de entorno -- NUNCA subir la clave real de la API de Gemini
+.env

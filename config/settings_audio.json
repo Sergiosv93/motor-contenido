@@ -1,0 +1,12 @@
+{
+  "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "voice_samples_path": "voices",
+  "voice_male_file": "male_es.wav",
+  "voice_female_file": "female_es.wav",
+  "voice": {
+    "gender": "female",
+    "speed": 1.0,
+    "pitch_semitones": 0.0
+  },
+  "include_cta": true
+}

@@ -1,0 +1,10 @@
+{
+  "output_format": "srt",
+  "max_chars_per_line": 20,
+  "max_lines_per_cue": 2,
+  "min_cue_duration_seconds": 1.0,
+  "sentence_pause_seconds": 0.35,
+  "comma_pause_seconds": 0.15,
+  "gap_between_segments_seconds": 0.0,
+  "max_pause_ratio": 0.4
+}

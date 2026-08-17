@@ -1,0 +1,39 @@
+services:
+  motor-contenido:
+    build: .
+    image: motor-contenido:latest
+    container_name: motor-contenido
+    ports:
+      - "8000:8000"
+    volumes:
+      # config/ y prompts/ montados como volumen: puedes editar settings_*.json
+      # y los .txt de prompts sin reconstruir la imagen (se releen en cada request).
+      - ./config:/code/config
+      - ./prompts:/code/prompts
+      # voices/: coloca aquí tus WAV+TXT de referencia de voz (ver voices/README.md)
+      - ./voices:/code/voices
+      # output/: videos finales y JSON/archivos de debug quedan disponibles en el host
+      - ./output:/code/output
+      # modelos/: si usas model_id con ruta local (en vez de repo id de HuggingFace)
+      # en cualquier settings_*.json, monta aquí la carpeta donde los tengas
+      # descargados -- así no se re-descargan al reconstruir la imagen.
+      # Cambia SOLO el lado izquierdo (tu ruta real en el host); el lado
+      # derecho (/code/modelos) debe coincidir con lo que pongas en "model_id"
+      # dentro de settings_guion.json / settings_imagenes.json / etc.
+      # Ejemplos de lado izquierdo:
+      #   Windows:      - D:/IA/modelos:/code/modelos
+      #   Linux/macOS:  - /home/tu_usuario/modelos:/code/modelos
+      - ./modelos:/code/modelos
+    environment:
+      # Solo ubicación de archivos dentro del contenedor -- NO configuración de
+      # negocio (esa vive en config/settings_*.json, ver README).
+      - PROJECT_ROOT=/code
+      - CONFIG_DIR=/code/config
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
